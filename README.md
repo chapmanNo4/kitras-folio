@@ -1,6 +1,6 @@
 # KITRAS Folio
 
-[**Mở KITRAS Folio**](https://chapmanno4.github.io/kitras-folio/)
+Để chạy ứng dụng, mở [index.html](./index.html) trên GitHub, chọn **Download raw file** rồi mở tệp đã tải bằng Chrome hoặc Edge.
 
 Công cụ trình bày hồ sơ kiến trúc và nội thất bằng tiếng Việt. Ứng dụng xử lý ảnh và PDF trong trình duyệt.
 
@@ -16,6 +16,6 @@ Bấm **Lưu dự án** để giữ file `.atfolio` trước khi đóng tab. N�
 
 ## Bản ngoại tuyến
 
-Tải `index.html` và mở trên trình duyệt máy tính hiện đại. Bản đóng gói đã bao gồm phông chữ, ảnh mẫu và các thư viện cần thiết.
+Bản đóng gói đã bao gồm phông chữ, ảnh mẫu và các thư viện cần thiết.
 
 Ảnh minh họa từ [Unsplash](https://unsplash.com/license). Các thư viện PDF.js, pdf-lib, fflate và phông chữ Montserrat, Cormorant Garamond có thông tin giấy phép trong file HTML.
