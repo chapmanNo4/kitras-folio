@@ -209,6 +209,147 @@ textarea{font:inherit;width:100%;display:block;resize:vertical;padding:9px;backg
 @media(max-width:1100px){.settings{grid-template-columns:1fr}.gallery .issue{padding:10px}}
 @media(max-width:770px){.proofs{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}dialog:has(.proofs){padding-inline:12px}.issue .sheets{max-height:255px}.stage .paper{min-height:198px}}
 @media(max-width:480px){.brand svg{width:33px}.brand em{font-size:23px}.home .hero{margin:32px auto}.proofbar button{font-size:11px;padding:8px}.stage select{min-width:105px}.tile.photo b{font-size:22px}}
+/* Compact tools and tablet layouts */
+.panes,.touchHint{display:none}
+.room>button:first-child{white-space:normal;overflow-wrap:anywhere}
+.room small{overflow-wrap:anywhere}
+.stage #caption{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.stage .row{min-width:0}
+@media (pointer:coarse),(max-width:1024px){
+ .mouseHint{display:none}.touchHint{display:block}
+ .editor button,.actions button,.chips button,.tiny,dialog button{min-height:42px}
+ .editor button:not(.tile),.room .tiny,.actions button{min-width:40px}
+ .editor input:not([type=checkbox]),.editor textarea,.editor select,dialog input{font-size:16px}
+ .editor select,.stage select{min-height:44px}
+ .editor input[type=checkbox]{width:18px;height:18px;margin:0 5px 0 0}
+ .editor label:has(input[type=checkbox]){display:flex;align-items:center;min-height:34px;margin:4px 0}
+ .editor .settings{gap:4px}
+ .editor button,.actions button{touch-action:manipulation}
+ .stage .paper canvas{touch-action:pan-y pinch-zoom}
+ .stage .paper canvas.canPan{touch-action:none}
+}
+@media(min-width:941px) and (max-width:1100px), (min-width:1101px) and (max-width:1366px) and (pointer:coarse){
+ .editor aside .room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .editor aside .room>button:first-child{grid-column:1/-1}
+ .editor aside .room .tiny{padding:4px;min-height:38px}
+ .editor .stage{gap:8px}
+}
+@media(min-width:621px) and (max-width:940px), (min-width:941px) and (max-width:1100px) and (orientation:portrait){
+ .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+ .tiles .tile{grid-column:span 2;min-height:217px}
+ .tiles .photo{grid-column:span 3;min-height:204px}
+ .tiles .photo b{margin:18px 0 9px}
+ .home .hero{margin:clamp(26px,4.5vh,55px) auto 32px}
+ .editor{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .editor>.panel{height:auto;overflow:visible;min-width:0}
+ .stage{grid-row:1;grid-column:1/-1}
+ .stage .paper{height:min(40dvh,62vw);flex:none}
+ .editor .settings{grid-template-columns:1fr 1fr}
+ .editor aside .room{display:flex}
+ .editor .strip{min-height:65px}
+}
+@media(max-width:620px),(max-width:940px) and (max-height:540px){
+ header{padding:8px 3%;gap:5px;min-height:58px}
+ .editor{display:flex;flex-flow:column;gap:8px;margin:8px auto calc(20px + env(safe-area-inset-bottom))}
+ .panes{position:sticky;top:0;z-index:3;order:-2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px 0 7px}
+ .panes button{padding:6px 2px;line-height:1.2;min-height:44px;font-weight:600;font-size:12px;letter-spacing:-.01em}
+ .panes button[aria-pressed=true]{color:#061830;background:#a4d2ff}
+ .editor:not([data-pane=images])>aside:first-of-type,.editor:not([data-pane=preview])>.stage,.editor:not([data-pane=settings])>aside:last-of-type{display:none}
+ .editor>.panel{min-width:0;width:100%;height:auto;overflow:visible;padding:10px}
+ .editor label{font-size:13px}
+ .editor label:has(input[type=checkbox]){min-height:40px}
+ .editor .stage>.spread:first-child h2{font-size:14px}
+ .stage .paper{height:clamp(180px,min(83vw,39dvh),460px);min-height:0;flex:none}
+ .stage .spread:last-child>.row:empty{display:none}
+ .stage .spread:last-child>.row{width:100%}
+ .stage .spread:last-child>.row button{flex:auto}
+ .stage .spread:last-child>.row:first-child button{padding:5px}
+ .stage .spread:has(select){display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .stage select{width:100%;min-width:0;padding:5px;font-size:14px}
+ .stage .strip{min-height:60px}
+ .strip img{width:64px;height:50px}
+ .editor .stage .row{gap:5px}
+ .editor .stage .row button{padding:7px}
+ .touchHint{font-size:11px}
+ .collection{margin-top:20px}
+ .collection h1{font-size:20px}
+ dialog:has(.proofs)>.spread{min-height:54px;padding-block:5px}
+ dialog .proofbar.spread{top:54px;padding-bottom:8px}
+ dialog .proofbar .row{width:100%}
+ .proofbar button{flex:auto;padding-inline:4px}
+ dialog h2{font-size:15px}
+ .proofs{gap:14px}
+ .panes~aside :is(input,select,textarea){scroll-margin-top:70px}
+}
+@media(max-width:620px){
+ .home .hero{margin:24px auto}
+ .home .hero h1{font-size:clamp(17px,5vw,23px);margin-bottom:10px;letter-spacing:.14em}
+ .eyebrow{gap:8px;font-size:9px}
+ .eyebrow:before,.eyebrow:after{width:18px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tiles .tile{min-height:192px;padding:14px 12px}
+ .tile b{margin:14px 0 7px}
+ .tile strong{padding-top:12px}
+ .tile span{line-height:1.45}
+ .tile.photo b{font-size:clamp(19px,5.6vw,27px)}
+ .tile.photo:last-child{min-height:130px}
+ .tile.photo:last-child b br{display:none}
+ .tile.photo:last-child b{word-spacing:.18em;margin-block:11px 5px}
+ .restore{margin-top:12px;gap:10px}
+ .restore b{font-size:13px}
+ .foot{margin:16px auto}
+ .home{padding-bottom:8px}
+ header:has([data-act=undo]){display:grid;grid-template-columns:1fr auto;gap:4px}
+ header:has([data-act=undo]) .actions{display:contents}
+ header:has([data-act=undo]) .actions button{grid-row:2}
+ header:has([data-act=undo]){grid-template-columns:44px 44px 1fr auto}
+ header:has([data-act=undo]) .brand{grid-column:1/-1;justify-self:start;min-height:34px;padding:0}
+ header:has([data-act=undo]) .actions button.primary{min-width:98px}
+ .brand svg{width:31px;height:30px}
+ button.brand{gap:5px;font-size:14px}
+ .brand em{font-size:21px}
+ .actions button,.room .tiny{padding:6px}
+ .collection .spread>.flat{padding:7px 3px;font-size:12px}
+ .collection .issue p{margin-bottom:8px}
+}
+@media(max-width:360px){
+ button.brand{font-size:12px;letter-spacing:.11em}
+ .brand svg{width:26px}
+ .brand em{font-size:19px}
+ .editor .stage>.spread:first-child h2{font-size:12px}
+ .panes button{font-size:11px}
+ .editor .settings{grid-template-columns:1fr}
+ .tile.photo b{font-size:18px}
+}
+@media(min-width:621px) and (max-width:940px) and (max-height:540px){
+ .editor[data-pane=preview]>.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+ .stage .paper{grid-column:1;grid-row:1/span 6;height:max(218px,calc(100dvh - 155px))}
+ .stage .spread,.stage .strip,.touchHint{grid-column:2;min-width:0}
+ .touchHint{display:none}
+ .editor .stage .strip{min-height:55px}
+ .stage .strip img{height:40px}
+ .panes{padding:0 0 4px}
+ .panes button{min-height:40px}
+ .tiles .tile{min-height:185px}
+ .home .hero{margin:18px auto}
+ .hero h1{font-size:20px;margin-bottom:6px}
+ .stage .spread:first-child h2{font-size:12px}
+}
+
+/* On portrait tablets keep the live canvas visible while editing either column. */
+@media (min-width:700px) and (max-width:1100px) and (min-height:900px) and (orientation:portrait){
+ .editor{height:calc(100dvh - 102px);margin:14px 0;grid-template-rows:minmax(0,64%) minmax(0,1fr);gap:12px}
+ .editor>.panel{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+ .editor .stage .paper{min-height:172px;height:auto;flex:1}
+ .editor .stage .strip{min-height:58px}
+ .editor .strip img{height:46px}
+ .editor .stage{gap:7px}
+}
+@media(max-width:620px){
+ header:has(.actions button[data-act=start]) .actions{width:100%;display:flex;gap:4px}
+ header:has(.actions button[data-act=start]) .actions button{flex:auto;padding-inline:4px}
+ .editor .stage>.spread:first-child{flex-wrap:nowrap}
+}
 </style>
 <header></header><main></main><dialog></dialog><div id="notice" role="status"></div>
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
@@ -933,7 +1074,7 @@ function home(){
  tile('cover','cover','Ảnh bìa<br>dự án','Ghép ảnh, thêm tên công trình và thông tin thiết kế.',2)+
  tile('pdf','book','Dàn trang<br>PDF','Sắp xếp ảnh theo phòng, thêm bìa và trang ngắt.',3)+
  photo('gallery',0,'06 mẫu','Dàn trang<br>tạp chí','Khổ A3 ngang và vuông 30 × 30 cm.','Xem mẫu')+
- photo('demo',2,'Dự án mẫu','Nhà<br>Vườn','Thử chỉnh sửa một bộ hồ sơ có sẵn ảnh.','Mở bản mẫu')+'</div>'+
+ photo('demo',2,'Dự án mẫu','Nhà <br>Vườn','Thử chỉnh sửa một bộ hồ sơ có sẵn ảnh.','Mở bản mẫu')+'</div>'+
  B('open',icon('file')+'<div><b>Mở lại hồ sơ</b><small>Thả file .atfolio hoặc PDF vào đây. PDF thông thường sẽ được nhập dưới dạng ảnh từng trang.</small></div><strong>Chọn tệp ↑</strong>','restore','data-drop="open"')+
  '<div class="foot">'+icon('lock')+'Ảnh và hồ sơ được xử lý ngay trên thiết bị của bạn.</div></div>'
 }
@@ -984,12 +1125,24 @@ function stage(){
  row(B('prev','‹','','aria-label="Trang trước" '+(pi?'':'disabled'))+'<small>'+(p.length?pi+1:0)+' / '+p.length+'</small>'+B('next','›','','aria-label="Trang sau" '+(pi+1>=p.length?'disabled':'')))+'</div>'+
  '<div class="paper" data-drop="images"><canvas aria-label="Bản xem trước"></canvas>'+(p.length?'':B('images','+ Chọn ảnh'))+'</div>'+
  '<div class="spread"><small id="caption"></small>'+(mode==='logo'?'':row(B('out','−','','aria-label="Thu nhỏ"')+B('reset','Đặt lại')+B('in','+','','aria-label="Phóng to"')))+'</div>'+
- (mode==='logo'?'':'<small>Lăn để phóng, kéo để căn ảnh, nhấp đúp để đặt lại. Ảnh giữ trọn được cố định.</small>')+
+ (mode==='logo'?'':'<small class="mouseHint">Lăn để phóng, kéo để căn ảnh, nhấp đúp để đặt lại. Ảnh giữ trọn được cố định.</small><small class="touchHint">Chạm + hoặc − để thu phóng. Kéo để căn ảnh.</small>')+
  (pics.length?'<div class="strip">'+pics.map(id=>B('pic:'+id,'<img alt="'+esc(assets[id].name)+'" src="'+assets[id].im.src+'">','',active(p[pi]?.id===id||p[pi]?.ids?.includes(id))+' draggable="true" data-pic="'+id+'"')).join('')+'</div>':'')+
  '<div class="spread">'+row((selected&&pics.includes(selected)?B('earlier','←')+B('later','→')+B('discard','Gỡ ảnh')+(pdf?B('setHero','Làm bìa'):''):'') )+
  row((pdf?B('preview','Xem toàn bộ'):'')+(mode==='logo'?B('jpg','Tải ảnh hiện tại'):pdf?B('export','Xuất PDF','primary'):B('jpg','Tải bìa JPG','primary')+B('split','Tách đôi ZIP')))+'</div></section>'
 }
-let selected=''
+let selected='',mobilePane='preview'
+function editorMarkup(){
+ const tools=[['images',documentMode()?'Ảnh & phòng':'Ảnh & logo'],['preview','Xem trước'],['settings','Thiết lập']]
+ const controls=tools.map(([id,name])=>B('pane:'+id,name,'',active(mobilePane===id))).join('')
+ return '<div class="editor" data-pane="'+mobilePane+'"><nav class="panes" aria-label="Khu vực chỉnh sửa">'+controls+'</nav>'+left()+stage()+right()+'</div>'
+}
+function switchPane(id){
+ const editor=$('.editor')
+ if(!editor)return
+ mobilePane=id;editor.dataset.pane=id
+ editor.querySelectorAll('.panes button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.act==='pane:'+id)))
+ if(window.scrollY>0)editor.scrollIntoView({block:'start'})
+}
 function render(){
  let editing=view==='edit'
  $('header').innerHTML=B('home',icon('brand')+'KITRAS <em>Folio</em>','brand flat')+'<div class="actions">'+
@@ -998,7 +1151,7 @@ function render(){
  (d.rooms.length?B('save','Lưu dự án ↓','primary'):'')+'</div>'
  const old=[...main.querySelectorAll('aside,.strip')].map(e=>[e.scrollTop,e.scrollLeft])
  ri=clamp(ri,0,Math.max(0,d.rooms.length-1))
- main.innerHTML=view==='home'?home():view==='pick'?picker():view==='gallery'?gallery():'<div class="editor">'+left()+stage()+right()+'</div>'
+ main.innerHTML=view==='home'?home():view==='pick'?picker():view==='gallery'?gallery():editorMarkup()
  main.querySelectorAll('aside,.strip').forEach((e,i)=>{if(old[i]){e.scrollTop=old[i][0];e.scrollLeft=old[i][1]}})
  if(editing){refresh();bindCanvas();if(isMag())enableIssueNavigation()}
  if(view==='gallery')paintThemes()
@@ -1007,13 +1160,14 @@ function refresh(){
  const canvas=$('.paper canvas'),p=pages()[pi]
  if(!canvas||!p){hits=[];return}
  draw(canvas,p,1280,pi,true)
+ canvas.classList.toggle('canPan',hits.some(hit=>hit.dx>1||hit.dy>1))
  const label=$('#caption')
  if(label)label.textContent=p.label
  const select=$('.stage select')
  if(select?.options[pi])select.options[pi].textContent=two(pi+1)+' · '+p.label
 }
 function show(v){view=v;render();window.scrollTo(0,0)}
-function start(m=mode){mode=m;pi=0;ri=0;selected='';if(!d.rooms.length)d.rooms.push(room('Không gian 1'));show('edit')}
+function start(m=mode){mode=m;pi=0;ri=0;selected='';if(!d.rooms.length)d.rooms.push(room('Không gian 1'));mobilePane=all().length||d.hero?'preview':'images';show('edit')}
 function focusRoom(i){ri=i;pi=Math.max(0,pages().findIndex(p=>p.i===i));selected=''}
 function focusPic(id){
  selected=id
@@ -1040,6 +1194,7 @@ document.addEventListener('click',e=>{
  const [act,id]=b.dataset.act.split(':'),n=Number(id)
  if(dialog.open&&act!=='rename')dialog.close()
  switch(act){
+ case 'pane':switchPane(id);break
  case 'home':show('home');break
  case 'close':dialog.close();break
  case 'new':case 'demo':
